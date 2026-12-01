@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bạn đã bị troll 😂</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+    }
+
+    .box {
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1 id="text">Bấm nút đi 😏</h1>
+    <button onclick="troll()">BẤM VÀO ĐÂY</button>
+  </div>
+
+  <script>
+    function troll() {
+      document.getElementById("text").innerHTML =
+        "😂 BẠN ĐÃ BỊ TROLL 😂";
+    }
+  </script>
+</body>
+</html>
