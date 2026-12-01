@@ -1,37 +1,58 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Video 👀</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloween 🎃</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000;color:#eee;font-family:Arial,sans-serif}
-body{display:grid;place-items:center;overflow:hidden}
-#intro{position:fixed;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#050505;z-index:2}
-#intro h2{font-size:22px;font-weight:500;margin:0 0 18px}
-button{background:#eee;color:#111;border:0;border-radius:10px;padding:14px 24px;font-size:17px}
-#screen{position:fixed;inset:0;background:#000;display:none}
-video{width:100%;height:100%;object-fit:contain;background:#000}
-#close{position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:3;display:none;background:#333;color:#eee;padding:10px 14px;font-size:14px;opacity:.7}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+  font-family: Arial;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+button {
+  background: #ff4500;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 18px 28px;
+  font-size: 20px;
+  font-weight: bold;
+}
+video {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
 </style>
 </head>
 <body>
-<div id="intro"><h2>🎥 Có video dành cho bạn</h2><button onclick="playClip()">Bấm xem video</button></div>
-<div id="screen"><video id="clip" src="ghost.mp4" autoplay playsinline loop muted></video></div>
-<button id="close" onclick="stopClip()">Đóng ✕</button>
+<div id="start">
+  <h1>🎃 Halloween 🎃</h1>
+  <p>Bạn có dám xem điều bất ngờ không?</p>
+  <button onclick="surprise()">BẤM ĐỂ XEM 😈</button>
+</div>
+
+<video id="scare" playsinline>
+  <source src="986472767e6c9fe900ca28178f558b03.mp4" type="video/mp4">
+</video>
+
 <script>
-function playClip(){
- document.getElementById('intro').style.display='none';
- document.getElementById('screen').style.display='block';
- document.getElementById('close').style.display='block';
- const v=document.getElementById('clip');v.currentTime=0;v.play().catch(()=>{});
-}
-function stopClip(){
- const v=document.getElementById('clip');v.pause();v.currentTime=0;
- document.getElementById('screen').style.display='none';
- document.getElementById('close').style.display='none';
- document.getElementById('intro').style.display='grid';
+function surprise() {
+  const v = document.getElementById("scare");
+  document.getElementById("start").style.display = "none";
+  v.style.display = "block";
+  v.play();
+  if (v.requestFullscreen) v.requestFullscreen().catch(()=>{});
 }
 </script>
 </body>
